@@ -1,0 +1,109 @@
+/* Fullscreen wrapper */
+.wrapper {
+  height: 100vh;
+  width: 100vw;
+  background: #0b6b3a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Splash fullscreen box */
+.splash-box {
+  height: 100vh;
+  width: 100vw;
+  background: #0b6b3a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.7s ease-out;
+}
+
+/* Hand icon animation */
+.icon-wrap {
+  margin-bottom: 20px;
+  animation: pop 0.6s ease-out;
+}
+
+/* Hello text */
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0;
+  animation: fadeIn 1s ease-out;
+}
+
+/* Red small dot */
+.red-dot {
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  margin-top: 6px;
+  animation: pulseDot 1.3s infinite;
+}
+
+/* Welcome tagline */
+.tagline {
+  margin-top: 15px;
+  font-size: 16px;
+  opacity: 0.85;
+  animation: fadeIn 1.2s ease-out;
+}
+
+/* --------------------------
+   DOTTED LOADING BAR
+---------------------------*/
+.dot-loader {
+  display: flex;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+
+.dot:nth-child(1) { animation-delay: 0s; }
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+.dot:nth-child(4) { animation-delay: 0.45s; }
+.dot:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes dotPulse {
+  0% {
+    transform: scale(1);
+    background: rgba(255,255,255,0.4);
+  }
+  50% {
+    transform: scale(1.4);
+    background: white;
+  }
+  100% {
+    transform: scale(1);
+    background: rgba(255,255,255,0.4);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
